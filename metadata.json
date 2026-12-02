@@ -1,0 +1,6 @@
+{
+  "name": "ApplyPilot",
+  "description": "Mobile-first PWA for Master Resume management, multi-board job discovery, Gemini Fit Scoring, ATS PDF tailoring, and cross-device application tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,264 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Root user metadata document for cross-device sync and ownership verification.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 320
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Master resume profile including contact info, base summary, target roles/country, structured history, education, skill groups, and quick-copy FAQs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "portfolioUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "targetRoles": {
+          "type": "array",
+          "description": "List of target job titles (max 25)."
+        },
+        "targetCountry": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "remoteOnly": {
+          "type": "boolean"
+        },
+        "experience": {
+          "type": "array",
+          "description": "Work experience entries with company, role, dates, location, and bullets (max 40)."
+        },
+        "projects": {
+          "type": "array",
+          "description": "Project entries with name, techStack, link, and bullets (max 30)."
+        },
+        "skillGroups": {
+          "type": "array",
+          "description": "Categorized skill groups (max 25)."
+        },
+        "education": {
+          "type": "array",
+          "description": "Education history entries (max 15)."
+        },
+        "faqs": {
+          "type": "array",
+          "description": "Quick-copy application FAQs (max 40)."
+        },
+        "rawResumeText": {
+          "type": "string",
+          "maxLength": 50000
+        },
+        "themeSurface": {
+          "type": "string",
+          "enum": ["slate", "paper", "midnight"],
+          "maxLength": 32
+        },
+        "themeAccent": {
+          "type": "string",
+          "enum": ["cobalt", "emerald", "amber", "crimson"],
+          "maxLength": 32
+        },
+        "autoScanJobs": {
+          "type": "boolean"
+        },
+        "tailorLayout": {
+          "type": "string",
+          "enum": ["side-by-side", "tabbed", "guided"],
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "fullName", "summary", "targetRoles", "targetCountry", "remoteOnly", "createdAt", "updatedAt"]
+    },
+    "TargetCompany": {
+      "title": "TargetCompany",
+      "description": "A target company and ATS board configuration for job discovery.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "atsType": {
+          "type": "string",
+          "enum": ["greenhouse", "lever", "ashby", "linkedin", "indeed", "custom"],
+          "maxLength": 32
+        },
+        "boardTokenOrUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "atsType", "boardTokenOrUrl", "enabled", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Tracked job application record including status, fit score, tailored resume snapshot, cover letter, and CRM notes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "roleTitle": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "jobUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["QUEUED", "TAILORED", "APPLIED", "INTERVIEW", "OFFER", "REJECTED"],
+          "maxLength": 32
+        },
+        "fitScore": {
+          "type": "number"
+        },
+        "fitSummary": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "jdText": {
+          "type": "string",
+          "maxLength": 40000
+        },
+        "tailoredResume": {
+          "type": "object",
+          "description": "Tailored resume payload including summary, skillGroups, experience, projects, pageMode, and boosted keywords."
+        },
+        "coverLetter": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "appliedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "company", "roleTitle", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Root user metadata document owned by userId."
+    },
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Master resume profile documents belonging to the authenticated user."
+    },
+    "/users/{userId}/targetCompanies/{companyId}": {
+      "schema": { "$ref": "#/entities/TargetCompany" },
+      "description": "Saved target companies and ATS board configurations for job discovery."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Tracked job applications across QUEUED, TAILORED, APPLIED, INTERVIEW, OFFER, and REJECTED stages."
+    }
+  }
+}
